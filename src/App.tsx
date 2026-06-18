@@ -13,9 +13,14 @@ function scrollToSection(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function assetPath(path: string) {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+}
+
 export default function App() {
   const [isOpened, setIsOpened] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const musicSrc = assetPath(birthdayConfig.musicPath);
 
   useEffect(() => {
     if (isOpened) {
@@ -39,7 +44,7 @@ export default function App() {
   return (
     <>
       <FloatingDecor />
-      <audio ref={audioRef} src={birthdayConfig.musicPath} loop preload="auto" />
+      <audio ref={audioRef} src={musicSrc} loop preload="auto" />
       <AnimatePresence mode="wait">
         {!isOpened ? (
           <IntroScreen key="intro" config={birthdayConfig} onOpen={openLetter} />
